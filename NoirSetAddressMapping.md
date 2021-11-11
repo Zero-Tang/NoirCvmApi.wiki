@@ -62,7 +62,7 @@ This parameter expects a handle to the virtual machine you are going to set addr
 
 `AddressMapping`
 
-This parameter specifies how the hypervisor will map the physical memory for this virtual machine. \
+This parameter specifies how the hypervisor will map the physical memory for this virtual machine.
 
 
 ## Address Mapping
@@ -134,4 +134,6 @@ The `NoirSetAddressMapping` function either returns `NOIR_SUCCESS` or an appropr
 
 # Remarks
 The `NoirSetAddressMapping` function either maps, unmaps the pages, or sets attributes of them. There is no specific functions that unmap pages. \
-If you are using languages that do not support bit fields (e.g: Visual Basic), use logical operators (e.g: `and`, `or`, `not`, etc.) to set the `Attributes` member.
+If you are using languages that do not support bit fields (e.g: Visual Basic), use logical operators (e.g: `and`, `or`, `not`, etc.) to set the `Attributes` member. \
+**Caveat:** NoirVisor does not provide support to query the mapping relationships (e.g: corresponding `HVA` of the `GPA`). User hypervisors must implement their own data structures to save the mapping relationships. \
+*Note*: The `MTRR` registers (Memory-Type Range Register) are undefined in NoirVisor CVM. User hypervisors should emulate their behaviors.
