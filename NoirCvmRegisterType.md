@@ -19,6 +19,8 @@ typedef enum _NOIR_CVM_REGISTER_TYPE
 	NoirCvmFxState,
 	NoirCvmXsaveArea,
 	NoirCvmXcr0Register,
+	NoirCvmEferRegister,
+	NoirCvmPatRegister,
 	NoirCvmMaxmimumRegisterType
 }NOIR_CVM_REGISTER_TYPE,*PNOIR_CVM_REGISTER_TYPE;
 ```
@@ -41,6 +43,8 @@ Enum NoirCvmRegisterType
     NoirCvmFxState
     NoirCvmXsaveArea
     NoirCvmXcr0Register
+    NoirCvmEferRegister
+    NoirCvmPatRegister
     NoirCvmMaximumRegisterType
 End Enum
 ```
@@ -113,6 +117,14 @@ This constant expects the `xsave` area for processor extended states.
 `NoirCvmXcr0Register`
 
 This constant expects the `xcr0` register.
+
+`NoirCvmEferRegister`
+
+This constant expects the `efer` register. This is MSR `0xC0000080` that stands for Extended Feature Enable Register.
+
+`NoirCvmPatRegister`
+
+This constant expects the `pat` register. This is MSR `0x277` that stands for Page Attributes Table.
 
 `NoirCvmMaximumRegisterType`
 
