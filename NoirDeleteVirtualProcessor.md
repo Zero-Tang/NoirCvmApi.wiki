@@ -1,6 +1,6 @@
 # Syntax
 ```C
-NOIR_STATUS NoirDeleteVirtualMachine(IN CVM_HANDLE VirtualMachine);
+NOIR_STATUS NoirDeleteVirtualProcessor(IN CVM_HANDLE VirtualMachine,IN ULONG32 VpIndex);
 ```
 ```vb
 Declare Function NoirDeleteVirtualProcessor Lib "NoirCvmApi.dll" (ByVal VirtualMachine As Long, ByVal VpIndex As UInteger) As Integer
