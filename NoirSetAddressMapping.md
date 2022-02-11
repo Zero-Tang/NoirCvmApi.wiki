@@ -133,7 +133,7 @@ The `NoirSetAddressMapping` function either returns `NOIR_SUCCESS` or an appropr
 | NOIR_USER_PAGE_VIOLATION | The page violates the requirements of mapping in that you did not lock the pages. |
 
 # Remarks
-The `NoirSetAddressMapping` function either maps, unmaps the pages, or sets attributes of them. There is no specific functions that unmap pages. \
+The `NoirSetAddressMapping` function either maps, unmaps the pages, or sets attributes of them. There are no specific functions that unmap pages. \
 If you are using languages that do not support bit fields (e.g: Visual Basic), use logical operators (e.g: `and`, `or`, `not`, etc.) to set the `Attributes` member. \
 **Caveat:** NoirVisor does not provide support to query the mapping relationships (e.g: corresponding `HVA` of the `GPA`). User hypervisors must implement their own data structures to save the mapping relationships. \
-*Note*: The `MTRR` registers (Memory-Type Range Register) are undefined in NoirVisor CVM. User hypervisors should emulate their behaviors.
+*Note*: The `MTRR` registers (Memory-Type Range Register) are undefined in NoirVisor CVM. In other words, NoirVisor CVM does not emulate their behaviors. Guest accesses to these registers results in `#GP(0)` exceptions. User hypervisors should emulate their behaviors: intercept guest accesses to `MTRR`s and emulate their behavior by setting the `Caching` field of the address mapping.
